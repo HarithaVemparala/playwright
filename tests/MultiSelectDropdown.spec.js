@@ -1,0 +1,27 @@
+import {test,expect} from '@playwright/test';
+
+test('MultiSelect Dropdowns',async({page})=>{
+
+    await page.goto('https://testautomationpractice.blogspot.com/');
+
+    //Select multiple options from multi select drop down
+    //await page.selectOption('#colors',['Blue','Red', 'Yellow']);
+
+    //Assertions
+    //1) check no of options in dropdown
+    //const options = await page.locator('#colors option');
+    //await expect(options).toHaveCount(5);
+
+    //2) check no of options in drop down using JS array
+    const options = await page.$$('#colors option');
+    //console.log("Number of options:", options.length);
+    await expect(options.length).toBe(7);
+    
+    //3) check presence of value in the dropdown
+    const content = await page.locator('#color').textContent();
+    //await expect(content.includes('Black')).toBeTruthy(); 
+    await expect(content.includes('Black')).toBeFalsy();
+
+    await page.waitForTimeout(5000);
+
+})
